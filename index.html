@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blessing Nwotite · Finance Portfolio</title>
+<meta name="description" content="Finance analyst portfolio: Excel FP&A models, Power BI and Tableau dashboards by Blessing Nwotite.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an analyst's audit report — finding first, exact numbers, calm.
+   IDEA: each project reads like a page of a board pack: the decision, the chart, the evidence.
+   PICTURE: Harbor & Pine monthly operating profit vs budget, drawn large at the top.
+   COLOUR and TYPE: white, ink #101418, slate; one warm yellow slab behind each key figure. Manrope.
+   LAYOUT: figure-first hero, sticky section links, one band per tool, résumé + contact footer. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6670,#9aa6b1);--line:light-dark(#e3e7eb,#262d35);--zone:light-dark(#f4f6f8,#171d24);--y:#ffd84a;--pos:light-dark(#1f6f4a,#5cc79a);--neg:light-dark(#b3261e,#ff8a80);--bar:light-dark(#101418,#eef1f4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;letter-spacing:-.015em}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 14px;max-width:68ch}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.zone{background:var(--zone)}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px 22px;align-items:center;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav b{margin-right:auto;font-weight:800}
+nav a{text-decoration:none;font-weight:600;font-size:15px;padding:8px 0}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+.hero{display:grid;gap:28px}
+.lede{font-size:18px;max-width:62ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.kpi{border-top:2px solid var(--ink);padding-top:10px}
+.kpi strong{display:block;font-size:clamp(24px,3vw,32px);font-weight:800;white-space:nowrap}
+.slab{background:var(--y);color:#101418;padding:0 .18em}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cap{font-size:14px;color:var(--mute);margin-top:8px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--mute);margin:6px 0 0}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px;background:var(--ink)}
+.legend i.d{background:none;border-top:2px dashed var(--mute);height:0}
+.legend i.y{background:var(--y);height:10px}
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:28px}
+.tag{display:inline-block;font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:4px;padding:2px 8px;margin:0 6px 6px 0}
+.verdict{border-left:6px solid var(--y);padding:4px 0 4px 16px;font-weight:600;font-size:17px;margin:18px 0}
+ul.tight{padding-left:18px;margin:0 0 14px}ul.tight li{margin-bottom:6px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:6px;font-weight:700;text-decoration:none;font-size:15px}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.rows{display:grid;gap:8px;margin-top:6px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px}
+.row .t{height:14px;background:var(--line);position:relative;border-radius:2px}
+.row .t span{position:absolute;top:0;bottom:0;border-radius:2px}
+.row .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pipe{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 18px;font-size:14px;font-weight:600}
+.pipe span{background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px 10px}
+.pipe em{font-style:normal;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ok{color:var(--pos);font-weight:700}
+.shot{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#111}
+.shot img{display:block;width:100%;height:auto}
+.shots{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.shots .col{display:grid;gap:12px}
+.ph{border:2px dashed var(--line);border-radius:8px;padding:28px;text-align:center;color:var(--mute);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:22px}
+.card{border-top:2px solid var(--ink);padding-top:12px}
+footer{border-top:1px solid var(--line)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:18px}
+.scroll{overflow-x:auto}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:860px){.proj{grid-template-columns:minmax(0,1fr)}.shots{grid-template-columns:1fr}}
+@media(max-width:600px){nav b{width:100%}.row{grid-template-columns:7em minmax(0,1fr) 4.8em}table{font-size:13px}.fig{min-height:280px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <b>Blessing Nwotite</b>
+  <a href="#excel">Excel</a><a href="#powerbi">Power BI</a><a href="#tableau">Tableau</a><a href="#resume">Résumé</a><a href="#contact">Contact</a>
+</div></nav>
+
+<header class="band"><div class="wrap hero">
+  <div>
+    <p class="mute" style="font-weight:700;margin-bottom:10px">Finance analyst · FP&amp;A · MS Finance candidate, Columbia College</p>
+    <h1>I turn raw financial data into decisions management can act on.</h1>
+  </div>
+  <p class="lede">Excel models built from transaction-level data, Power BI and Tableau dashboards, and the written recommendation that goes with them. Below: the work, the charts, and the files to download.</p>
+  <div>
+    <h3>Harbor &amp; Pine: FY2026 operating profit by month, actual vs budget</h3>
+    <div class="legend"><span><i></i>Actual</span><span><i class="d"></i>Budget</span><span><i class="y"></i>Gap below budget</span></div>
+    <div class="fig" id="heroFig"><svg id="hero" role="img" aria-label="Monthly operating profit actual versus budget for FY2026"></svg></div>
+    <p class="cap">From the Harbor &amp; Pine FP&amp;A case study (Excel). Full year: operating profit $295,683 vs $328,900 budget, a $33,217 shortfall explained in the model.</p>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><strong>4,888</strong><span class="mute small">bank transactions cleaned and modeled</span></div>
+    <div class="kpi"><strong>10 / 10</strong><span class="mute small">integrity checks passing in the model</span></div>
+    <div class="kpi"><strong>40</strong><span class="mute small">D-I football programs in the Tableau dashboard</span></div>
+    <div class="kpi"><strong>10</strong><span class="mute small">geopolitical events tested in Power BI</span></div>
+  </div>
+</div></header>
+
+<section class="band zone" id="excel"><div class="wrap">
+  <h2>Excel</h2>
+  <p class="mute">Both models are fully formula-driven: blue cells are inputs, black cells are formulas. All company data is fictional and simulated.</p>
+
+  <div class="proj">
+    <div>
+      <h3>Harbor &amp; Pine Supply Co. — FP&amp;A case study</h3>
+      <p style="margin-top:10px">Management asked: "We want to buy $150K of equipment, hire three people and raise marketing 12%. Should we?" I built a full FY2026 performance review and FY2027 investment analysis to answer it.</p>
+      <div class="verdict">Recommendation: do not approve as proposed. The business can afford it — cash bottoms at $228,721 against a $150,000 floor — but the base case has a 3-year NPV of <span class="slab">($546,555)</span>.</div>
+      <ul class="tight">
+        <li>Revenue grew 8.8% to $2.43M; operating margin rose from 7.0% to 12.2% as COGS fell from 38.3% to 36.4% of revenue.</li>
+        <li>Budget-vs-actual traced the $33,217 miss to payroll raises left out of the budget and unbudgeted second-location rent.</li>
+        <li>$37,286 of cost savings measured against baselines; another $62,825/yr identified if cost ratios hit target.</li>
+        <li>The three hires need a 13.3% revenue lift to break even; the plan assumes 2.0%.</li>
+      </ul>
+      <div><span class="tag">Budget vs actual</span><span class="tag">Driver-based forecast</span><span class="tag">NPV / IRR / XIRR</span><span class="tag">Scenario analysis</span><span class="tag">Management memo</span></div>
+      <div class="btns"><a class="btn solid" href="excel/Harbor_Pine_FPA_Case_Study.xlsx">Download workbook</a></div>
+    </div>
+    <div>
+      <h3>Capital allocation: NPV at a 10% hurdle</h3>
+      <div class="rows" id="npv" style="margin-top:14px"></div>
+      <p class="cap">Completed projects earned a combined NPV of $73,626; the proposed equipment needs ~$29,230/yr in benefits but only $18,000 is documented.</p>
+    </div>
+  </div>
+
+  <div class="proj" style="margin-top:56px;padding-top:40px;border-top:1px solid var(--line)">
+    <div>
+      <h3>The Business Money Engine — automated cash, cost and investment tracker</h3>
+      <p style="margin-top:10px">A reusable workbook that takes a raw bank export and turns it into a P&amp;L, cash flow, budget variance, savings tracker, investment returns and an executive dashboard. Paste new rows each month and everything updates.</p>
+      <div class="pipe"><span>Raw export</span><em>→</em><span>Mappings</span><em>→</em><span>Clean data</span><em>→</em><span>P&amp;L</span><em>→</em><span>Cash flow</span><em>→</em><span>Dashboard</span></div>
+      <ul class="tight">
+        <li>Standardised 60+ messy account-name variants ("Prod Sales", "PRODUCT SALES", "Sales - Product") to one chart of accounts.</li>
+        <li>Bank balance reconciled every month: 24 of 24 months tie to the statement.</li>
+        <li>What-if simulator answers "can we afford new equipment and hires?" against a minimum cash buffer.</li>
+      </ul>
+      <div><span class="tag">Data cleaning</span><span class="tag">XLOOKUP / SUMIFS</span><span class="tag">Bank reconciliation</span><span class="tag">Cash runway</span><span class="tag">Error checks</span></div>
+      <div class="btns"><a class="btn solid" href="excel/Business_Money_Engine.xlsx">Download workbook</a></div>
+    </div>
+    <div>
+      <h3>Built-in data quality checks</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>Check</th><th class="r">Result</th></tr></thead>
+        <tbody id="checks"></tbody>
+      </table></div>
+      <p class="cap">Every revenue dollar, department total and capex dollar ties back to the ledger; the model flags itself if anything breaks.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="powerbi"><div class="wrap">
+  <h2>Power BI</h2>
+  <div class="proj">
+    <div>
+      <h3>Lockheed Martin — financial &amp; geopolitical performance dashboard</h3>
+      <p style="margin-top:10px">An interactive dashboard combining LMT financial statements (2021–2025) with stock returns around 10 geopolitical events, benchmarked against SPY and the ITA aerospace &amp; defense ETF across several trading-session windows.</p>
+      <div class="verdict">Finding: LMT beat ITA in 8 of 10 events over five sessions, but only 4 of 10 over twenty. Short-term reactions are not sustained outperformance.</div>
+      <ul class="tight">
+        <li>Three-statement forecast through 2030.</li>
+        <li>Revenue, margin and cash-flow sensitivity to labor inflation and supply-chain risk.</li>
+      </ul>
+      <div><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Event study</span><span class="tag">3-statement model</span><span class="tag">Sensitivity</span></div>
+    </div>
+    <div>
+      <h3>Events where LMT outperformed ITA</h3>
+      <div class="rows" id="lmt" style="margin-top:14px"></div>
+      <div style="margin-top:22px" id="pbiShot">
+        <div class="shot"><img src="images/powerbi-lmt.png" alt="Lockheed Martin Power BI dashboard" onerror="this.closest('#pbiShot').innerHTML='<div class=ph>Dashboard screenshot: add images/powerbi-lmt.png</div>'"></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band zone" id="tableau"><div class="wrap">
+  <h2>Tableau</h2>
+  <div class="proj">
+    <div>
+      <h3>Beyond the Scoreboard — the finances of NCAA Division I football</h3>
+      <p style="margin-top:10px">An interactive map of 40 Division I programs across eight Midwest and Southern states. Select schools on the map to compare football revenue and expenses, 2024 records, stadium capacity and NFL roster representation, filtered by state and FBS/FCS.</p>
+      <ul class="tight">
+        <li>Map-driven filter actions feed a revenue-vs-expenses comparison and school profile.</li>
+        <li>Financial comparisons limited to programs with verified figures; every record carries its source and a data-quality grade.</li>
+        <li>Combines institutional financial reports, 2024 season records, stadium data and an Aug 31, 2026 NFL roster snapshot.</li>
+      </ul>
+      <div><span class="tag">Tableau</span><span class="tag">Maps</span><span class="tag">Dashboard actions</span><span class="tag">Data provenance</span></div>
+      <div class="btns"><a class="btn" href="tableau/Beyond_the_Scoreboard.twb">Download .twb</a></div>
+      <h3 style="margin-top:30px">Football revenue vs expenses (FBS, selected)</h3>
+      <div class="rows" id="cfb" style="margin-top:14px"></div>
+      <div class="legend"><span><i class="y"></i>Revenue</span><span><i style="height:10px"></i>Expenses</span></div>
+    </div>
+    <div class="shots">
+      <div class="shot"><img src="images/tableau-dashboard.png" alt="Beyond the Scoreboard Tableau dashboard"></div>
+      <div class="col">
+        <div class="shot"><img src="images/tableau-map.png" alt="Map of 40 Division I programs"></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="resume"><div class="wrap">
+  <h2>Résumé</h2>
+  <div class="cards">
+    <div class="card"><h3>Education</h3><p class="small" style="margin-top:8px">MS Finance, Columbia College (expected 2028)<br>B.S. Business Administration (Finance), Avila University (2026)<br>A.A. Business Administration, Rock Valley College (2024)</p></div>
+    <div class="card"><h3>Also completed</h3><p class="small" style="margin-top:8px">Citi Finance Job Simulation (Forage, Oct 2026): consolidated business-unit forecasts, recalculated risk-weighted assets and CET1 ratios, and monitored liquidity triggers.</p></div>
+    <div class="card"><h3>Tools</h3><p class="small" style="margin-top:8px">Advanced Excel (PivotTables, XLOOKUP, INDEX/MATCH), Power BI, Tableau, Bloomberg Terminal, JavaScript/Node</p></div>
+  </div>
+  <div class="btns"><a class="btn solid" href="resume/Blessing_Nwotite_Resume.pdf">Download résumé (PDF)</a></div>
+</div></section>
+
+<footer class="band zone" id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <div class="contact">
+    <div><span class="mute small">Email</span><br><a href="mailto:blessinginwotite@gmail.com">blessinginwotite@gmail.com</a></div>
+    <div><span class="mute small">LinkedIn</span><br><a href="https://www.linkedin.com/in/3lessing">linkedin.com/in/3lessing</a></div>
+    <div><span class="mute small">GitHub</span><br><a href="https://github.com/3lessing">github.com/3lessing</a></div>
+    <div><span class="mute small">Based in</span><br>Columbia, Missouri</div>
+  </div>
+  <p class="small mute" style="margin-top:28px">Harbor &amp; Pine Supply Co. and all company data in the Excel projects are fictional and simulated for portfolio purposes.</p>
+</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmtK=v=>(v<0?'(':'')+'$'+Math.abs(Math.round(v/1000))+'K'+(v<0?')':'');
+const fmt$=v=>(v<0?'(':'')+'$'+Math.abs(Math.round(v)).toLocaleString('en-US')+(v<0?')':'');
+
+const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const bud=[600,10100,16600,28700,29600,37000,34900,35900,39700,43900,28400,23500];
+const act=[-151,8709,9471,25550,30856,34442,27978,35901,42110,35148,27060,18610];
+
+const s=$('hero');
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight,narrow=W<520;
+  const m={l:narrow?40:56,r:12,t:16,b:30};
+  const lo=-5000,hi=50000;
+  const x=i=>m.l+(i+.5)*(W-m.l-m.r)/12, y=v=>m.t+(hi-v)/(hi-lo)*(H-m.t-m.b);
+  let g='';
+  for(const v of [0,10000,20000,30000,40000,50000]){
+    if(narrow&&v%20000)continue;
+    g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" ${v===0?'stroke-width="1.5" style="stroke:var(--mute)"':''}/>`;
+    g+=`<text x="${m.l-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v?'$'+v/1000+'K':'$0'}</text>`;
+  }
+  let gap='';
+  act.forEach((a,i)=>{if(a<bud[i]){const w=Math.max(4,(W-m.l-m.r)/12*.42);gap+=`<rect x="${x(i)-w/2}" y="${y(bud[i])}" width="${w}" height="${y(a)-y(bud[i])}" fill="#ffd84a" opacity=".85"/>`}});
+  const path=a=>a.map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join('');
+  g+=gap;
+  g+=`<path d="${path(bud)}" fill="none" stroke="var(--mute)" stroke-width="2" stroke-dasharray="5 4"/>`;
+  g+=`<path d="${path(act)}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+  act.forEach((v,i)=>{g+=`<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="var(--ink)"/>`;
+    if(!narrow||i%2===0)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${narrow?months[i][0]:months[i]}</text>`});
+  const pk=8;g+=`<text x="${x(pk)}" y="${y(act[pk])-12}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Sep ${fmtK(act[pk])}</text>`;
+  s.innerHTML=g;
+};
+const heroRO=new ResizeObserver(draw);heroRO.observe(s);
+
+const npv=[['Forklift & racking',35947,'Done'],['Second location',26053,'Done'],['Warehouse system',15816,'Done'],['Delivery van',-4189,'Done'],['Proposed equipment',-54671,'Proposed']];
+const mx=Math.max(...npv.map(d=>Math.abs(d[1])));
+$('npv').innerHTML=npv.map(([n,v,st])=>{const w=Math.abs(v)/mx*50;const left=v>=0?50:50-w;
+  return `<div class="row"><span>${n}${st==='Proposed'?' <span class="mute">(proposed)</span>':''}</span><div class="t" style="background:none;border-left:0"><span style="left:50%;width:1px;background:var(--mute)"></span><span style="left:${left}%;width:${w}%;background:${v<0?'var(--neg)':'var(--bar)'}"></span></div><span class="n">${fmt$(v)}</span></div>`}).join('');
+
+const checks=[['Unmapped account names','0'],['Unknown department codes','0'],['Bank reconciliation exceptions','0 months'],['Ledger vs cash change','$0'],['P&L revenue vs ledger','$0'],['Department table vs P&L','$0'],['Capex vs investing cash flow','$0'],['Duplicate rows excluded','86'],['Text amounts converted','73'],['Dept codes filled from chart of accounts','216']];
+$('checks').innerHTML=checks.map(([c,v],i)=>`<tr><td>${c}</td><td class="r">${v} <span class="${i<7?'ok':'mute'}">${i<7?'OK':'fixed'}</span></td></tr>`).join('');
+
+$('lmt').innerHTML=[['5 sessions',8],['20 sessions',4]].map(([n,v])=>`<div class="row"><span>${n}</span><div class="t"><span style="left:0;width:${v*10}%;background:${v>5?'var(--y)':'var(--bar)'}"></span></div><span class="n">${v} of 10</span></div>`).join('');
+
+const cfb=[['Tennessee',162.54,61.24],['Oklahoma',126.25,71.18],['Iowa',105.19,50.89],['Arkansas',90.79,57.37],['Illinois',87.94,48.00],['Northwestern',85.59,37.90],['Iowa State',60.74,32.34],['Oklahoma State',56.99,32.63]];
+$('cfb').innerHTML=cfb.map(([n,r,e])=>`<div class="row" style="align-items:start"><span>${n}</span><div style="display:grid;gap:3px"><div class="t" style="height:10px"><span style="left:0;width:${r/165*100}%;background:var(--y)"></span></div><div class="t" style="height:10px"><span style="left:0;width:${e/165*100}%;background:var(--bar)"></span></div></div><span class="n">$${r.toFixed(1)}M<br><span class="mute">$${e.toFixed(1)}M</span></span></div>`).join('');
+}
+</script>
+</body>
+</html>
