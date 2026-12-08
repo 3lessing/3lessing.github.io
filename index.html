@@ -6,14 +6,12 @@
 <title>Blessing Nwotite · Finance Portfolio</title>
 <meta name="description" content="Finance analyst portfolio: Excel FP&A models, Power BI and Tableau dashboards by Blessing Nwotite.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: an analyst's audit report — finding first, exact numbers, calm.
-   IDEA: each project reads like a page of a board pack: the decision, the chart, the evidence.
-   PICTURE: Harbor & Pine monthly operating profit vs budget, drawn large at the top.
-   COLOUR and TYPE: white, ink #101418, slate; one warm yellow slab behind each key figure. Manrope.
-   LAYOUT: figure-first hero, sticky section links, one band per tool, résumé + contact footer. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6670,#9aa6b1);--line:light-dark(#e3e7eb,#262d35);--zone:light-dark(#f4f6f8,#171d24);--y:#ffd84a;--pos:light-dark(#1f6f4a,#5cc79a);--neg:light-dark(#b3261e,#ff8a80);--bar:light-dark(#101418,#eef1f4)}
+/* VOICE: warm and personal up top, exact numbers in the work.
+   LAYOUT: name + photo hero, about me, highlights, selected work (one band per tool), résumé, get in touch.
+   TYPE: Fraunces for display, Manrope for body; cream background, one warm yellow accent. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf9f5,#101418);--ink:light-dark(#101418,#eef1f4);--mute:light-dark(#5b6670,#9aa6b1);--line:light-dark(#e3e7eb,#262d35);--zone:light-dark(#f2eee6,#171d24);--y:#ffd84a;--pos:light-dark(#1f6f4a,#5cc79a);--neg:light-dark(#b3261e,#ff8a80);--bar:light-dark(#101418,#eef1f4)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
@@ -53,7 +51,7 @@ ul.tight{padding-left:18px;margin:0 0 14px}ul.tight li{margin-bottom:6px}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:6px;font-weight:700;text-decoration:none;font-size:15px}
 .btn.solid{background:var(--ink);color:var(--bg)}
-.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.btn:focus-visible,nav a:focus-visible,.more:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 .rows{display:grid;gap:8px;margin-top:6px}
 .row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:14px}
 .row .t{height:14px;background:var(--line);position:relative;border-radius:2px}
@@ -78,6 +76,26 @@ footer{border-top:1px solid var(--line)}
 .scroll{overflow-x:auto}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.serif{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+.eyebrow{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px;color:var(--mute);margin-bottom:14px}
+.introgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center;min-height:min(78vh,640px)}
+.name{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:clamp(46px,8vw,96px);letter-spacing:-.025em;line-height:1}
+.tagline{font-size:clamp(18px,2vw,22px);margin-top:22px;max-width:34ch}
+.photo{margin:0;position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:var(--zone)}
+.zone .photo{background:var(--bg)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo .initials{display:none}
+.photo.noimg{display:grid;place-items:center;background:linear-gradient(150deg,#ffd84a,#f2b93b)}
+.photo.noimg .initials{display:block;font:600 clamp(64px,10vw,120px)/1 Fraunces,Georgia,serif;color:#101418}
+.aboutgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.photo.tall{aspect-ratio:3/4}
+.aboutgrid:has(>div:only-child){grid-template-columns:minmax(0,1fr)}
+.motto{font-family:Fraunces,Georgia,serif;font-size:clamp(22px,2.6vw,28px);margin:26px 0 10px}
+.more{font-weight:700;text-underline-offset:4px}
+.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:22px}
+.hl div{background:var(--zone);border-radius:14px;padding:22px}
+.hl strong{display:block;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:22px;margin-bottom:6px}
+@media(max-width:860px){.introgrid,.aboutgrid{grid-template-columns:minmax(0,1fr);min-height:0}.introgrid .photo{max-width:360px}.aboutgrid .photo{max-width:360px;order:2}}
 @media(max-width:860px){.proj{grid-template-columns:minmax(0,1fr)}.shots{grid-template-columns:1fr}}
 @media(max-width:600px){nav b{width:100%}.row{grid-template-columns:7em minmax(0,1fr) 4.8em}table{font-size:13px}.fig{min-height:280px}}
 </style>
@@ -85,20 +103,45 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 <body>
 <nav><div class="wrap">
   <b>Blessing Nwotite</b>
-  <a href="#excel">Excel</a><a href="#powerbi">Power BI</a><a href="#tableau">Tableau</a><a href="#resume">Résumé</a><a href="#contact">Contact</a>
+  <a href="#about">About</a><a href="#work">Work</a><a href="#resume">Résumé</a><a href="#contact">Contact</a>
 </div></nav>
 
-<header class="band"><div class="wrap hero">
+<header class="band intro"><div class="wrap introgrid">
   <div>
-    <p class="mute" style="font-weight:700;margin-bottom:10px">Finance analyst · FP&amp;A · MS Finance candidate, Columbia College</p>
-    <h1>I turn raw financial data into decisions management can act on.</h1>
+    <p class="eyebrow">Finance · Columbia, Missouri</p>
+    <h1 class="name">Blessing Nwotite</h1>
+    <p class="tagline">Curious, steady and team-first finance graduate student who loves making numbers easy to understand, through Excel models, Power BI and Tableau.</p>
+    <div class="btns"><a class="btn solid" href="#work">See my work</a><a class="btn" href="resume/Blessing_Nwotite_Resume.pdf">Download résumé</a></div>
   </div>
-  <p class="lede">Excel models built from transaction-level data, Power BI and Tableau dashboards, and the written recommendation that goes with them. Below: the work, the charts, and the files to download.</p>
+  <figure class="photo"><img src="images/headshot.jpg" alt="Blessing Nwotite" onerror="this.parentNode.classList.add('noimg');this.remove()"><span class="initials" aria-hidden="true">BN</span></figure>
+</div></header>
+
+<section class="band zone" id="about"><div class="wrap aboutgrid">
+  <figure class="photo tall"><img src="images/about.jpg" alt="Blessing on campus" onerror="this.parentNode.remove()"><span class="initials" aria-hidden="true">BN</span></figure>
   <div>
-    <h3>Harbor &amp; Pine: FY2026 operating profit by month, actual vs budget</h3>
-    <div class="legend"><span><i></i>Actual</span><span><i class="d"></i>Budget</span><span><i class="y"></i>Gap below budget</span></div>
-    <div class="fig" id="heroFig"><svg id="hero" role="img" aria-label="Monthly operating profit actual versus budget for FY2026"></svg></div>
-    <p class="cap">From the Harbor &amp; Pine FP&amp;A case study (Excel). Full year: operating profit $295,683 vs $328,900 budget, a $33,217 shortfall explained in the model.</p>
+    <h2 class="serif">About me</h2>
+    <p style="margin-top:14px">I'm an MS Finance candidate at Columbia College with a B.S. in Business Administration (Finance) from Avila University. I like the part of finance where a pile of numbers turns into a clear story: what happened, why, and what to do next.</p>
+    <p>Before grad school I handled payments, budgets and reconciliations in real jobs, and I captained my college basketball team while earning Academic All-American honors. That mix taught me to stay organised, work well with people and keep a calm eye on the details.</p>
+    <p class="mute small" style="font-weight:700;margin:18px 0 8px">Areas of interest</p>
+    <div><span class="tag">FP&amp;A</span><span class="tag">Budgeting &amp; forecasting</span><span class="tag">Public &amp; municipal finance</span><span class="tag">Financial modeling</span><span class="tag">Investment analysis</span><span class="tag">Data visualization</span></div>
+    <p class="motto">Team-captain energy. Analyst's eye for detail.</p>
+    <a class="more" href="#work">Check out my work →</a>
+  </div>
+</div></section>
+
+<section class="band" id="highlights"><div class="wrap">
+  <h2 class="serif">Highlights</h2>
+  <div class="hl">
+    <div><strong>Academic All-American</strong><span class="mute small">Recognised for classroom results while competing in college athletics</span></div>
+    <div><strong>Basketball team captain</strong><span class="mute small">Led 15+ teammates while balancing school and work</span></div>
+    <div><strong>MS Finance candidate</strong><span class="mute small">Columbia College, expected 2028</span></div>
+  </div>
+</div></section>
+
+<section class="band zone" id="work"><div class="wrap hero">
+  <div>
+    <h2 class="serif">Selected work</h2>
+    <p class="lede" style="margin-top:12px">Excel models, Power BI and Tableau dashboards, and the recommendation that goes with each. Every file is here to download.</p>
   </div>
   <div class="kpis">
     <div class="kpi"><strong>4,888</strong><span class="mute small">bank transactions cleaned and modeled</span></div>
@@ -106,10 +149,16 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
     <div class="kpi"><strong>40</strong><span class="mute small">D-I football programs in the Tableau dashboard</span></div>
     <div class="kpi"><strong>10</strong><span class="mute small">geopolitical events tested in Power BI</span></div>
   </div>
-</div></header>
+  <div>
+    <h3>Harbor &amp; Pine: FY2026 operating profit by month, actual vs budget</h3>
+    <div class="legend"><span><i></i>Actual</span><span><i class="d"></i>Budget</span><span><i class="y"></i>Gap below budget</span></div>
+    <div class="fig" id="heroFig"><svg id="hero" role="img" aria-label="Monthly operating profit actual versus budget for FY2026"></svg></div>
+    <p class="cap">From the Harbor &amp; Pine FP&amp;A case study (Excel). Full year: operating profit $295,683 vs $328,900 budget, a $33,217 shortfall explained in the model.</p>
+  </div>
+</div></section>
 
-<section class="band zone" id="excel"><div class="wrap">
-  <h2>Excel</h2>
+<section class="band" id="excel"><div class="wrap">
+  <h2 class="serif">Excel</h2>
   <p class="mute">Both models are fully formula-driven: blue cells are inputs, black cells are formulas. All company data is fictional and simulated.</p>
 
   <div class="proj">
@@ -157,8 +206,8 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
   </div>
 </div></section>
 
-<section class="band" id="powerbi"><div class="wrap">
-  <h2>Power BI</h2>
+<section class="band zone" id="powerbi"><div class="wrap">
+  <h2 class="serif">Power BI</h2>
   <div class="proj">
     <div>
       <h3>Lockheed Martin — financial &amp; geopolitical performance dashboard</h3>
@@ -180,8 +229,8 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
   </div>
 </div></section>
 
-<section class="band zone" id="tableau"><div class="wrap">
-  <h2>Tableau</h2>
+<section class="band" id="tableau"><div class="wrap">
+  <h2 class="serif">Tableau</h2>
   <div class="proj">
     <div>
       <h3>Beyond the Scoreboard — the finances of NCAA Division I football</h3>
@@ -206,8 +255,8 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
   </div>
 </div></section>
 
-<section class="band" id="resume"><div class="wrap">
-  <h2>Résumé</h2>
+<section class="band zone" id="resume"><div class="wrap">
+  <h2 class="serif">Résumé</h2>
   <div class="cards">
     <div class="card"><h3>Education</h3><p class="small" style="margin-top:8px">MS Finance, Columbia College (expected 2028)<br>B.S. Business Administration (Finance), Avila University (2026)<br>A.A. Business Administration, Rock Valley College (2024)</p></div>
     <div class="card"><h3>Also completed</h3><p class="small" style="margin-top:8px">Citi Finance Job Simulation (Forage, Oct 2026): consolidated business-unit forecasts, recalculated risk-weighted assets and CET1 ratios, and monitored liquidity triggers.</p></div>
@@ -216,8 +265,9 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
   <div class="btns"><a class="btn solid" href="resume/Blessing_Nwotite_Resume.pdf">Download résumé (PDF)</a></div>
 </div></section>
 
-<footer class="band zone" id="contact"><div class="wrap">
-  <h2>Contact</h2>
+<footer class="band" id="contact"><div class="wrap">
+  <h2 class="serif">Get in touch</h2>
+  <p class="lede" style="margin-top:12px">I'm looking for finance and accounting roles in or near Columbia, Missouri, or remote. I'd love to hear from you.</p>
   <div class="contact">
     <div><span class="mute small">Email</span><br><a href="mailto:blessinginwotite@gmail.com">blessinginwotite@gmail.com</a></div>
     <div><span class="mute small">LinkedIn</span><br><a href="https://www.linkedin.com/in/3lessing">linkedin.com/in/3lessing</a></div>
